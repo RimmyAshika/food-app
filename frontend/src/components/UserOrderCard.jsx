@@ -9,7 +9,7 @@ import { serverUrl } from "../App";
 
 function UserOrderCard({ data }) {
   const navigate = useNavigate();
-  const [selectedRating,setSelectedRating]=React.useState({})
+  // const [selectedRating,setSelectedRating]=React.useState({})
 
 
   const formatDate = (dateString) => {
@@ -21,16 +21,16 @@ function UserOrderCard({ data }) {
     });
   };
 
-  const handleRating=async(itemId,rating)=>{
-    try{
-      const result=await axios.post(`${serverUrl}/api/item/rating`,{itemId,rating},{withCredentials:true})
-      if(result.data.success){
-        setSelectedRating((prev)=>({...prev,[itemId]:rating}))
-      }
-    }catch(error){
-      console.log("rating error",error)
-    }
-  }
+  // const handleRating=async(itemId,rating)=>{
+  //   try{
+  //     const result=await axios.post(`${serverUrl}/api/item/rating`,{itemId,rating},{withCredentials:true})
+  //     if(result.data.success){
+  //       setSelectedRating((prev)=>({...prev,[itemId]:rating}))
+  //     }
+  //   }catch(error){
+  //     console.log("rating error",error)
+  //   }
+  // }
   const primaryStatus = data.shopOrders?.[0]?.status;
 
   return (
@@ -95,7 +95,7 @@ function UserOrderCard({ data }) {
                 <p className="text-xs text-gray-500">
                   Qty: {item.quantity} × ₹{item.price}
                 </p>
-
+{/* 
                 {shopOrder.status=="delivered"&& <div className='flex space-x-1 mt-1'>{ [1,2,3,4,5].map((star) => (
                   <button
                     className={`text-lg ${selectedRating[item.item._id] >= star ? "text-yellow-400" : "text-gray-300"}`}
@@ -103,7 +103,7 @@ function UserOrderCard({ data }) {
                   >
                     ★
                   </button>
-                ))}</div>}
+                ))}</div>} */}
               </div>
             ))}
           </div>
