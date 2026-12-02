@@ -12,6 +12,6 @@ itemRouter.get("/delete/:itemId",isAuth,deleteItem)
 itemRouter.get("/get-by-city/:city",isAuth,getItemByCity)
 itemRouter.get("/get-by-shop/:shopId",isAuth,getItemsByShop)
 itemRouter.get("/search-items",isAuth,searchItems)
-itemRouter.post("/rating",isAuth,rating)
+// itemRouter.post("/rating",isAuth,rating)
 
 export default itemRouter
