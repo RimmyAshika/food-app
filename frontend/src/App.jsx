@@ -25,7 +25,7 @@ import Shop from "./pages/Shop";
 import { setSocket, setSocketConnected } from "./redux/userSlice";
 import { io } from "socket.io-client";
 
-export const serverUrl = import.meta.env.VITE_SERVER_URL || "http://localhost:5000";
+export const serverUrl = import.meta.env.VITE_SERVER_URL || "https://food-app-kygp.onrender.com";
 
 function App() {
   const { userData } = useSelector((state) => state.user);
