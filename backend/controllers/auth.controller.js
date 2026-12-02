@@ -35,7 +35,7 @@ import { verifySupabaseToken } from "../config/supabase.js"
             res.cookie("token",token,{
                 secure:process.env.NODE_ENV === "production",
                 httpOnly:true,
-                sameSite:"lax"
+                sameSite:"none"
             })
             return res
             .status(201).json(user)
@@ -68,7 +68,7 @@ export const signIn=async(req,res)=>{
         res.cookie("token",token,{
             secure:process.env.NODE_ENV === "production",
             httpOnly:true,
-            sameSite:"lax"
+            sameSite:"none"
         })
         return res.status(200).json(user)
     }catch(error){
@@ -83,7 +83,7 @@ export const signOut=async(req,res)=>{
     try{
         res.clearCookie("token",{
             httpOnly:true,
-            sameSite:"lax",
+            sameSite:"none",
             secure:process.env.NODE_ENV === "production"
         })
         return res.status(200)
@@ -187,7 +187,7 @@ export const googleAuth=async(req,res)=>{
             res.cookie("token",appToken,{
                 secure:process.env.NODE_ENV === "production",
                 httpOnly:true,
-                sameSite:"lax"
+                sameSite:"none"
             })
             return res.status(200).json(user)
         }
@@ -218,7 +218,7 @@ export const googleAuth=async(req,res)=>{
         res.cookie("token",appToken,{
             secure:process.env.NODE_ENV === "production",
             httpOnly:true,
-            sameSite:"lax"
+            sameSite:"none"
         })
         return res.status(201).json(user)
     } catch (error) {
