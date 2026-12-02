@@ -1,6 +1,6 @@
 import express from "express"
 import isAuth from "../middlewares/isAuth.js"
-import { addItem, deleteItem, editItem, getItemByCity, getItemById, getItemsByShop, searchItems ,rating} from "../controllers/item.controllers.js"
+import { addItem, deleteItem, editItem, getItemByCity, getItemById, getItemsByShop, searchItems } from "../controllers/item.controllers.js"
 import { upload } from "../middlewares/multer.js"
 
 const itemRouter=express.Router()
